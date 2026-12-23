@@ -21,6 +21,7 @@
  * hero: Field · nav: edge-aligned name, three anchors, one email key · footer: one line under a rule · imagery: none, a generated field of request traffic · signature: requests stream into a decision line and leave allowed, challenged or blocked, the work drawn as the hero's ground
  * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Portrait: natural colour by design; a duotone would misrepresent a face */
+/* Hallmark · answered 58: the extra words live in the case studies, dialogs closed by default; the page itself stays under 450 */
 /* Hallmark · answered 46a: 99.99%+ is the owner's own published figure (LinkedIn) */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: E, a career page has no product screenshots, so the field, the figures and the launch ruler carry the evidence */
 @import url("./tokens.css");
@@ -50,6 +51,10 @@ section { scroll-margin-top: var(--space-2xl); }
 /* hero */
 .hero { position: relative; isolation: isolate; min-height: min(720px, calc(100svh - 72px)); display: grid; align-items: center; padding-block: var(--space-2xl); }
 .hero-copy { grid-column: 1 / span 6; display: grid; gap: var(--space-lg); justify-items: start; }
+.me { display: flex; align-items: center; gap: var(--space-md); }
+.hero-photo { width: 88px; height: 88px; object-fit: cover; border-radius: 999px; border: 3px solid var(--color-paper); box-shadow: 0 0 0 1px var(--color-rule-2), 0 10px 24px -12px color-mix(in oklab, var(--color-ink) 45%, transparent); }
+.me span { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); color: var(--color-muted); }
+.me b { font: 600 var(--text-lg)/1.1 var(--font-display); color: var(--color-ink); letter-spacing: -0.01em; }
 .hero h1 { font-size: var(--text-display); line-height: 1.02; max-width: 13ch; }
 .hero .lead { color: var(--color-ink-2); max-width: 40ch; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); padding-top: var(--space-xs); }
@@ -64,6 +69,11 @@ section { scroll-margin-top: var(--space-2xl); }
 .flow .g-title { fill: var(--color-graphite-ink); font: 600 14px var(--font-display); text-anchor: middle; letter-spacing: -0.01em; }
 .flow .g-row rect { fill: var(--color-graphite-2); transition: fill var(--dur-short) var(--ease-out); }
 .flow .g-row text { fill: var(--color-graphite-muted); font: 500 12px var(--font-display); text-anchor: middle; transition: fill var(--dur-short) var(--ease-out); }
+.flow .g-row.link { cursor: pointer; }
+.flow .g-row.link:hover rect { fill: color-mix(in oklab, var(--color-accent) 40%, var(--color-graphite-2)); }
+.flow .g-row.link:focus-visible { outline: none; }
+.flow .g-row.link:focus-visible rect { stroke: var(--color-accent-2); stroke-width: 2; }
+.flow .hint-tap { fill: var(--color-muted); font: 500 12px var(--font-display); text-anchor: middle; }
 .flow .g-row.hot rect { fill: var(--color-accent); } .flow .g-row.hot text { fill: var(--color-accent-ink); }
 .flow .ends text, .flow .src { font: 500 13px var(--font-display); }
 .flow .src { fill: var(--color-muted); }
@@ -72,6 +82,80 @@ section { scroll-margin-top: var(--space-2xl); }
 .flow .dot.star { stroke: var(--color-paper); stroke-width: 2; }
 .flow .tag rect { fill: var(--color-ink); } .flow .tag text { fill: var(--color-paper); font: 500 11px var(--font-outlier); }
 .flow .x { stroke: var(--color-error); stroke-width: 2; }
+
+
+/* case studies */
+dialog.case { width: min(1120px, 100% - 24px); max-height: calc(100svh - 24px); padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); box-shadow: 0 40px 100px -30px color-mix(in oklab, var(--color-ink) 45%, transparent); }
+dialog.case::backdrop { background: color-mix(in oklab, var(--color-ink) 55%, transparent); }
+.case-in { display: grid; max-height: calc(100svh - 24px); overflow: auto; }
+.case-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) var(--space-lg); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.case-head h2 { font-size: var(--text-xl); }
+.case-head p { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-3xs); }
+.case-body { padding: var(--space-lg); display: grid; gap: var(--space-xl); }
+.stage { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); overflow: hidden; }
+.stage svg { display: block; width: 100%; height: auto; }
+.stage .box { fill: var(--color-paper); stroke: var(--color-rule-2); stroke-width: 1.5; }
+.stage .box.on { stroke: var(--color-accent); stroke-width: 2.5; }
+.stage .flash-box { fill: var(--color-graphite); stroke: var(--color-graphite); }
+.stage .flash-box.on { stroke: var(--color-accent-2); stroke-width: 3; }
+.stage text { font-family: var(--font-body); fill: var(--color-ink); }
+.stage .t-title { font: 600 15px var(--font-display); }
+.stage .t-small { font-size: 12px; fill: var(--color-muted); }
+.stage .t-flash { font: 600 22px var(--font-display); fill: var(--color-graphite-ink); letter-spacing: 0.04em; }
+.stage .chk rect { fill: var(--color-graphite-2); transition: fill 300ms var(--ease-out); }
+.stage .chk text { font-size: 12.5px; fill: var(--color-graphite-muted); transition: fill 300ms var(--ease-out); }
+.stage .chk .res { font-weight: 600; }
+.stage .chk.ok rect { fill: color-mix(in oklab, var(--color-success) 30%, var(--color-graphite-2)); } .stage .chk.ok text { fill: var(--color-graphite-ink); }
+.stage .chk.flag rect { fill: color-mix(in oklab, var(--color-accent) 55%, var(--color-graphite-2)); } .stage .chk.flag text { fill: var(--color-graphite-ink); }
+.stage .wire { fill: none; stroke: var(--color-rule-2); stroke-width: 2; stroke-dasharray: 5 6; }
+.stage .wire.on { stroke: var(--color-accent); stroke-dasharray: none; }
+.stage .icon { fill: none; stroke: var(--color-ink-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stage .packet { fill: var(--color-accent); }
+.stage .packet.b { fill: var(--color-accent-deep); }
+.stage .msg { opacity: 0; transition: opacity 400ms var(--ease-out); }
+.stage .msg.show { opacity: 1; }
+.stage .msg rect { fill: var(--color-ink); } .stage .msg text { fill: var(--color-paper); font-size: 12px; }
+.stage .out { opacity: 0.35; transition: opacity 400ms var(--ease-out); }
+.stage .out.show { opacity: 1; }
+.stage .out-ok { fill: color-mix(in oklab, var(--color-success) 18%, var(--color-paper)); stroke: var(--color-success); stroke-width: 1.5; }
+.stage .out-ask { fill: var(--color-accent-wash); stroke: var(--color-accent); stroke-width: 1.5; }
+.player { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
+.player .cap { flex: 1 1 320px; min-height: 3em; font-size: var(--text-md); color: var(--color-ink-2); }
+.player .cap b { color: var(--color-ink); font-family: var(--font-display); font-weight: 600; margin-right: var(--space-xs); }
+.dots { display: flex; gap: var(--space-xs); }
+.dots button { width: 28px; height: 28px; border-radius: 999px; border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper); color: var(--color-muted); font: 600 12px var(--font-body); cursor: pointer; }
+.dots button[aria-current="step"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.case-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+.case-cols h3 { font-size: var(--text-title); margin-bottom: var(--space-sm); }
+.case-cols ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); }
+.case-cols .big { font: 600 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.case-cols .big + p { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-2xs); }
+.case-note { color: var(--color-muted); font-size: var(--text-xs); }
+@media (max-width: 52rem) { .case-cols { grid-template-columns: minmax(0, 1fr); } dialog.case { width: 100%; max-height: 100svh; border-radius: 0; } .case-in { max-height: 100svh; } }
+
+
+/* skills explorer */
+.skills .json { padding: var(--space-md) var(--space-lg) var(--space-lg); font-family: var(--font-outlier); font-size: var(--text-sm); line-height: 1.75; }
+.skills .brace { color: var(--color-graphite-muted); }
+.kline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-xs); width: 100%; margin: 0; padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-md); border: 0; border-radius: 6px; background: transparent; color: var(--color-graphite-ink); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.kline:hover { background: var(--color-graphite-2); }
+.kline:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 1px; }
+.kline .k { color: var(--color-accent-2); }
+.kline .p { color: var(--color-graphite-muted); }
+.kline .sum { color: var(--color-graphite-ink); opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.kline .n { margin-left: auto; padding: 0 var(--space-xs); border-radius: 999px; background: var(--color-graphite-2); color: var(--color-graphite-muted); font-size: var(--text-xs); }
+.kline[aria-expanded="true"] .sum { opacity: 0; }
+.kline[aria-expanded="true"] .n { background: var(--color-accent); color: var(--color-accent-ink); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-xs); margin: var(--space-xs) 0 var(--space-sm) var(--space-md); padding: 0; list-style: none; }
+.tiles[hidden] { display: none; }
+.tile { display: flex; align-items: center; gap: var(--space-sm); min-height: 48px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-graphite-2); border-radius: 8px; background: color-mix(in oklab, var(--color-graphite-2) 60%, var(--color-graphite)); font: 500 var(--text-sm) var(--font-display); color: var(--color-graphite-ink); }
+.tiles.open .tile { animation: pop 420ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 45ms); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+.tile .ico { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--color-graphite-2); overflow: hidden; }
+.tile .ico img { width: 18px; height: 18px; }
+.tile .ico img.aws { width: 26px; height: 26px; border-radius: 6px; }
+.tile .ico b { font: 600 11px var(--font-outlier); color: var(--color-accent-2); }
+@media (prefers-reduced-motion: reduce) { .tiles.open .tile { animation: none; } }
 
 /* figures */
 .figures { margin: 0; padding-block: var(--space-xl); border-block: var(--rule-hair) solid var(--color-rule); }
@@ -121,6 +205,8 @@ section { scroll-margin-top: var(--space-2xl); }
 .demo .out.allow { color: var(--color-graphite-ink); }
 .demo .out.challenge { color: var(--color-accent-2); }
 .demo .out.block { color: var(--color-error); }
+.link-btn { border: 0; background: none; padding: 0; color: var(--color-ink); font: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; cursor: pointer; }
+.link-btn[hidden] { display: none; }
 .demo-note { margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
 .js .demo li.pending { opacity: 0; transform: translateY(6px); }
 .js .demo li { transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
@@ -214,6 +300,7 @@ footer a:hover { color: var(--color-accent); }
   <main id="top">
     <section class="hero grid12" aria-labelledby="hero-title">
       <div class="hero-copy">
+        <div class="me"><img class="hero-photo" src="photo.jpg" width="400" height="400" alt="Rishabh Agrawal" fetchpriority="high"><span><b>Rishabh Agrawal</b>Bay Area, California</span></div>
         <h1 id="hero-title">I build fraud and abuse prevention systems</h1>
         <p class="lead">Senior backend engineer at Warner Bros. Discovery. Before that, Google and Amazon.</p>
         <div class="actions">
@@ -236,8 +323,8 @@ footer a:hover { color: var(--color-accent); }
           <g class="gate">
             <rect x="236" y="96" width="128" height="248" rx="10"/>
             <text class="g-title" x="300" y="126">Trust &amp; safety</text>
-            <g class="g-row" data-row="vpn"><rect x="248" y="142" width="104" height="38" rx="6"/><text x="300" y="166">IP and VPN</text></g>
-            <g class="g-row" data-row="share"><rect x="248" y="188" width="104" height="38" rx="6"/><text x="300" y="212">Sharing</text></g>
+            <g class="g-row link" data-row="vpn" data-case="vpn" role="button" tabindex="0" aria-label="See how VPN detection works"><rect x="248" y="142" width="104" height="38" rx="6"/><text x="300" y="166">IP and VPN</text></g>
+            <g class="g-row link" data-row="share" data-case="share" role="button" tabindex="0" aria-label="See how account-sharing enforcement works"><rect x="248" y="188" width="104" height="38" rx="6"/><text x="300" y="212">Sharing</text></g>
             <g class="g-row" data-row="fraud"><rect x="248" y="234" width="104" height="38" rx="6"/><text x="300" y="258">Fraud risk</text></g>
             <g class="g-row" data-row="bot"><rect x="248" y="280" width="104" height="38" rx="6"/><text x="300" y="304">Bot defense</text></g>
           </g>
@@ -247,6 +334,7 @@ footer a:hover { color: var(--color-accent); }
             <text class="e-block" x="478" y="345">Blocked</text>
           </g>
           <text class="src" x="0" y="30">Max sign-ins and streams</text>
+          <text class="hint-tap" x="300" y="372">Tap a check to see how it works</text>
           <g class="dots"></g>
           <g class="tag" opacity="0"><rect rx="4" height="22"/><text y="15"></text></g>
         </svg>
@@ -271,6 +359,7 @@ footer a:hover { color: var(--color-accent); }
           <div class="more">
             <p>Designed the enforcement state machine, data model, event pipeline and messaging, then owned the expansion across Latin America and EMEA.</p>
             <p class="stack">Java, Spring Boot, DynamoDB, Kafka, A/B experiments</p>
+            <p><button class="key key--small" type="button" data-case="share">See how it works</button></p>
           </div>
         </details></li>
         <li><details>
@@ -278,6 +367,7 @@ footer a:hover { color: var(--color-accent); }
           <div class="more">
             <p>Built it end to end. It gates login and playback, and I fixed the memory leak that recycled its pods every six hours.</p>
             <p class="stack">Java, Spring Boot, gRPC, DynamoDB, Kubernetes, Grafana</p>
+            <p><button class="key key--small" type="button" data-case="vpn">See how it works</button></p>
           </div>
         </details></li>
         <li><details>
@@ -319,7 +409,7 @@ footer a:hover { color: var(--color-accent); }
             <li><span class="req">stream <b>device=</b>tv <b>network=</b>other home</span><span class="wire"></span><span class="out challenge">Offer an extra member</span></li>
           </ol>
         </figure>
-        <p class="demo-note">Illustration, not production data.</p>
+        <p class="demo-note">Illustration, not production data. <button class="link-btn" type="button" data-story>See the full story</button></p>
       </div>
     </section>
 
@@ -362,15 +452,9 @@ footer a:hover { color: var(--color-accent); }
       <div class="head">
         <h2 id="stack-title">What I work with</h2>
       </div>
-      <figure class="graphite body">
-        <figcaption><span>stack.json</span></figcaption>
-<pre><code><span class="p">{</span>
-  <span class="k">"languages"</span><span class="p">:</span> <span class="p">[</span><span class="s">"Java"</span><span class="p">,</span> <span class="s">"Python"</span><span class="p">,</span> <span class="s">"Go"</span><span class="p">,</span> <span class="s">"SQL"</span><span class="p">],</span>
-  <span class="k">"backend"</span><span class="p">:</span> <span class="p">[</span><span class="s">"Spring Boot"</span><span class="p">,</span> <span class="s">"gRPC"</span><span class="p">,</span> <span class="s">"Kafka"</span><span class="p">,</span> <span class="s">"feature flags"</span><span class="p">],</span>
-  <span class="k">"cloud"</span><span class="p">:</span> <span class="p">[</span><span class="s">"AWS"</span><span class="p">,</span> <span class="s">"DynamoDB"</span><span class="p">,</span> <span class="s">"Kubernetes"</span><span class="p">,</span> <span class="s">"Helm"</span><span class="p">,</span> <span class="s">"Terraform"</span><span class="p">],</span>
-  <span class="k">"data"</span><span class="p">:</span> <span class="p">[</span><span class="s">"Databricks"</span><span class="p">,</span> <span class="s">"Airflow"</span><span class="p">,</span> <span class="s">"MLflow"</span><span class="p">,</span> <span class="s">"SageMaker"</span><span class="p">],</span>
-  <span class="k">"operations"</span><span class="p">:</span> <span class="p">[</span><span class="s">"Grafana"</span><span class="p">,</span> <span class="s">"Prometheus"</span><span class="p">,</span> <span class="s">"PagerDuty"</span><span class="p">,</span> <span class="s">"on-call"</span><span class="p">]</span>
-<span class="p">}</span></code></pre>
+      <figure class="graphite body skills">
+        <figcaption><span>stack.json</span><span>Tap a key to open it</span></figcaption>
+        <div class="json" id="skills" role="list"></div>
       </figure>
     </section>
 
@@ -385,6 +469,113 @@ footer a:hover { color: var(--color-accent); }
       </div>
     </section>
   </main>
+
+  
+<dialog class="case" id="case-share" aria-labelledby="case-share-h">
+  <div class="case-in">
+    <div class="case-head">
+      <div><h2 id="case-share-h">Account-sharing enforcement for Max</h2><p>How one sign-in is judged, and what a borrower sees.</p></div>
+      <button class="key key--small" type="button" data-close-case>Close</button>
+    </div>
+    <div class="case-body">
+      <figure class="stage" style="margin:0">
+        <svg viewBox="0 0 960 430" role="img" aria-label="Animated diagram of the sharing checks deciding whether a sign-in belongs to the household">
+          <path data-k="w-top" class="wire" d="M232 110 C 290 110, 300 205, 340 205"/>
+          <path data-k="w-bot" class="wire" d="M232 320 C 290 320, 300 225, 340 225"/>
+          <path data-k="w-gate" class="wire" d="M470 215 L 560 215"/>
+          <path data-k="w-ok" class="wire" d="M740 175 C 780 175, 780 95, 800 95"/>
+          <path data-k="w-ask" class="wire" d="M740 255 C 780 255, 780 335, 800 335"/>
+          <path data-k="w-back" class="wire" d="M800 360 C 600 420, 330 420, 232 350"/>
+          <g data-k="top"><rect class="box" x="20" y="40" width="212" height="140" rx="12"/>
+            <text class="t-title" x="40" y="70">Owner, at home</text><text class="t-small" x="40" y="90">Primary location</text>
+            <rect class="icon" x="40" y="104" width="70" height="44" rx="4"/><path class="icon" d="M64 156h22"/>
+            <rect class="icon" x="130" y="108" width="24" height="40" rx="4"/><rect class="icon" x="168" y="112" width="44" height="32" rx="3"/></g>
+          <g data-k="bot"><rect class="box" x="20" y="250" width="212" height="140" rx="12"/>
+            <text class="t-title" x="40" y="280">Borrower</text><text class="t-small" x="40" y="300">Same login, another city</text>
+            <rect class="icon" x="40" y="314" width="70" height="44" rx="4"/><path class="icon" d="M64 366h22"/>
+            <g data-k="tvmsg" class="msg"><rect x="116" y="306" width="108" height="64" rx="6"/><text x="124" y="326">Is this your</text><text x="124" y="342">household?</text><text x="124" y="360" font-weight="600">Verify or join</text></g></g>
+          <g data-k="max"><rect class="box" x="340" y="175" width="130" height="80" rx="12"/><text class="t-title" x="372" y="210">Max</text><text class="t-small" x="364" y="230">sign-in, play</text></g>
+          <g data-k="gate"><rect class="box flash-box" x="560" y="110" width="180" height="210" rx="12"/>
+            <text class="t-flash" x="580" y="146">Sharing</text>
+            <g class="chk" data-k="c1"><rect x="574" y="162" width="152" height="40" rx="6"/><text x="584" y="180">Primary location</text><text class="res" x="584" y="195" data-k="c1r">waiting</text></g><g class="chk" data-k="c2"><rect x="574" y="210" width="152" height="40" rx="6"/><text x="584" y="228">Devices and history</text><text class="res" x="584" y="243" data-k="c2r">waiting</text></g><g class="chk" data-k="c3"><rect x="574" y="258" width="152" height="40" rx="6"/><text x="584" y="276">Experiment and limits</text><text class="res" x="584" y="291" data-k="c3r">waiting</text></g></g>
+          <g data-k="ok" class="out"><rect class="out-ok" x="800" y="62" width="144" height="66" rx="10"/><text class="t-title" x="814" y="90">Keeps watching</text><text class="t-small" x="814" y="110">nothing changes</text></g>
+          <g data-k="ask" class="out"><rect class="out-ask" x="800" y="300" width="144" height="70" rx="10"/><text class="t-title" x="814" y="328">Verify or join</text><text class="t-small" x="814" y="348">as an extra member</text></g>
+          <circle data-k="packet" class="packet" r="8" cx="-20" cy="-20"/>
+        </svg>
+        <div class="player">
+          <button class="key key--small" type="button" data-k="play">Pause</button>
+          <div class="dots" role="group" aria-label="Steps"></div>
+          <p class="cap" data-k="cap" aria-live="polite"></p>
+        </div>
+      </figure>
+      <div class="case-cols"><div><h3>What I built</h3><ul>
+          <li>The enforcement state machine that moves an account from candidate to resolved</li>
+          <li>The DynamoDB data model and the Kafka event pipeline behind it</li>
+          <li>Email and in-app messaging, chosen per user by experiment</li>
+          <li>The primary location endpoint, dynamic per-account limits and market overrides</li>
+          <li>Releases and on-call for every launch</li></ul></div>
+        <div><h3>Timeline</h3><ul>
+          <li>Jun 2024: design with a core team of two</li>
+          <li>Nov 2024: launch in the Americas</li>
+          <li>2025: primary location, experiments, feature store</li>
+          <li>Sep 2026: 38 more countries in Latin America, then EMEA</li></ul></div>
+        <div><h3>Result</h3><p class="big">84%</p><p>of candidate accounts in Latin America mitigated, against a 60% target.</p></div></div>
+      <p class="case-note">A simplified illustration of the decision, not the production design.</p>
+    </div>
+  </div>
+</dialog>
+<dialog class="case" id="case-vpn" aria-labelledby="case-vpn-h">
+  <div class="case-in">
+    <div class="case-head">
+      <div><h2 id="case-vpn-h">VPN and IP blocking for Max</h2><p>How a sign-in from a VPN is spotted in milliseconds, in every region.</p></div>
+      <button class="key key--small" type="button" data-close-case>Close</button>
+    </div>
+    <div class="case-body">
+      <figure class="stage" style="margin:0">
+        <svg viewBox="0 0 960 430" role="img" aria-label="Animated diagram of the IP checks letting a home viewer through and blocking a VPN">
+          <path data-k="w-top" class="wire" d="M232 110 C 290 110, 300 205, 340 205"/>
+          <path data-k="w-bot" class="wire" d="M232 320 C 290 320, 300 225, 340 225"/>
+          <path data-k="w-gate" class="wire" d="M470 215 L 560 215"/>
+          <path data-k="w-ok" class="wire" d="M740 175 C 780 175, 780 95, 800 95"/>
+          <path data-k="w-ask" class="wire" d="M740 255 C 780 255, 780 335, 800 335"/>
+          <path data-k="w-back" class="wire" d="M800 360 C 600 420, 330 420, 232 350"/>
+          <g data-k="top"><rect class="box" x="20" y="40" width="212" height="140" rx="12"/>
+            <text class="t-title" x="40" y="70">Viewer, home Wi-Fi</text><text class="t-small" x="40" y="90">Residential address</text>
+            <rect class="icon" x="40" y="104" width="70" height="44" rx="4"/><path class="icon" d="M64 156h22"/>
+            <rect class="icon" x="130" y="108" width="24" height="40" rx="4"/><rect class="icon" x="168" y="112" width="44" height="32" rx="3"/></g>
+          <g data-k="bot"><rect class="box" x="20" y="250" width="212" height="140" rx="12"/>
+            <text class="t-title" x="40" y="280">Viewer on a VPN</text><text class="t-small" x="40" y="300">Address from a VPN service</text>
+            <rect class="icon" x="40" y="314" width="70" height="44" rx="4"/><path class="icon" d="M64 366h22"/>
+            <g data-k="tvmsg" class="msg"><rect x="116" y="306" width="108" height="64" rx="6"/><text x="124" y="326">VPN detected.</text><text x="124" y="342">Turn it off</text><text x="124" y="360" font-weight="600">to keep watching</text></g></g>
+          <g data-k="max"><rect class="box" x="340" y="175" width="130" height="80" rx="12"/><text class="t-title" x="372" y="210">Max</text><text class="t-small" x="364" y="230">sign-in, play</text></g>
+          <g data-k="gate"><rect class="box flash-box" x="560" y="110" width="180" height="210" rx="12"/>
+            <text class="t-flash" x="580" y="146">IP checks</text>
+            <g class="chk" data-k="c1"><rect x="574" y="162" width="152" height="40" rx="6"/><text x="584" y="180">Deny and allow rules</text><text class="res" x="584" y="195" data-k="c1r">waiting</text></g><g class="chk" data-k="c2"><rect x="574" y="210" width="152" height="40" rx="6"/><text x="584" y="228">VPN and hosting ranges</text><text class="res" x="584" y="243" data-k="c2r">waiting</text></g><g class="chk" data-k="c3"><rect x="574" y="258" width="152" height="40" rx="6"/><text x="584" y="276">IPv4 and IPv6 blocks</text><text class="res" x="584" y="291" data-k="c3r">waiting</text></g></g>
+          <g data-k="ok" class="out"><rect class="out-ok" x="800" y="62" width="144" height="66" rx="10"/><text class="t-title" x="814" y="90">Plays</text><text class="t-small" x="814" y="110">under 25 ms</text></g>
+          <g data-k="ask" class="out"><rect class="out-ask" x="800" y="300" width="144" height="70" rx="10"/><text class="t-title" x="814" y="328">Blocked</text><text class="t-small" x="814" y="348">with a clear message</text></g>
+          <circle data-k="packet" class="packet" r="8" cx="-20" cy="-20"/>
+        </svg>
+        <div class="player">
+          <button class="key key--small" type="button" data-k="play">Pause</button>
+          <div class="dots" role="group" aria-label="Steps"></div>
+          <p class="cap" data-k="cap" aria-live="polite"></p>
+        </div>
+      </figure>
+      <div class="case-cols"><div><h3>What I built</h3><ul>
+          <li>The service from scratch: rule schema, rule and bulk APIs, IP block expansion</li>
+          <li>Java and Spring Boot on Kubernetes, with gRPC, DynamoDB and Kafka</li>
+          <li>IPv6 support and admin APIs for the operations team</li>
+          <li>Dashboards, alerts and runbooks, and the fix for a memory leak that recycled pods every six hours</li>
+          <li>The expansion into Asia Pacific</li></ul></div>
+        <div><h3>Where it sits</h3><ul>
+          <li>On the path of every sign-in and every play</li>
+          <li>In all 9 production AWS regions</li>
+          <li>Feeding its decisions to the services downstream</li></ul></div>
+        <div><h3>Result</h3><p class="big">99.99%+</p><p>availability, with p99 latency under 25 ms.</p></div></div>
+      <p class="case-note">A simplified illustration of the decision, not the production design. Addresses are from the ranges reserved for examples.</p>
+    </div>
+  </div>
+</dialog>
 
   <footer>
     <span>© 2026 Rishabh Agrawal</span>
@@ -421,7 +612,7 @@ footer a:hover { color: var(--color-accent); }
     pay: [
       ['charge', 'card=', '…4242', 'device=', 'known', 'allow', 'Low risk, approve'],
       ['charge', 'card=', '…0341', 'device=', 'new', 'challenge', 'Bot check first'],
-      ['charge', 'cards=', '5', 'window=', '2 min', 'block', 'Velocity, decline'],
+      ['charge', 'payment_cards=', '5', 'window=', '2 min', 'block', 'Card testing, decline'],
       ['reset-password', 'ip=', 'hosting', 'bot=', 'likely', 'block', 'Bot defense, block'],
       ['charge', 'card=', '…4242', 'device=', 'known', 'allow', 'Low risk, approve']]
   };
@@ -440,10 +631,13 @@ footer a:hover { color: var(--color-accent); }
     });
     demoTimer.push(setTimeout(() => { if (visible) render(current, true); }, 300 + DEMOS[name].length * 1100 + 3200));
   }
+  const storyBtn = document.querySelector('[data-story]');
+  const syncStory = () => { const map = { share: 'share', vpn: 'vpn' }; storyBtn.hidden = !map[current]; storyBtn.dataset.case = map[current] || ''; };
+  setTimeout(syncStory);
   function choose(tab) {
     tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
     current = tab.dataset.demo; panel.setAttribute('aria-labelledby', tab.id);
-    render(current, !still && visible);
+    render(current, !still && visible); syncStory();
   }
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => choose(t));
@@ -461,6 +655,102 @@ footer a:hover { color: var(--color-accent); }
   }
 
 
+
+
+  /* ---------- skills explorer ---------- */
+  const SKILLS = [
+    ['languages', [['Java', 'openjdk'], ['Python', 'python'], ['Go', 'go'], ['SQL', ''], ['JavaScript', 'javascript'], ['C++', 'cplusplus']]],
+    ['backend', [['Spring Boot', 'springboot'], ['gRPC', ''], ['REST', ''], ['Kafka', 'apachekafka'], ['Microservices', ''], ['Feature flags', ''], ['A/B experiments', '']]],
+    ['aws', [['DynamoDB', 'aws:AmazonDynamoDB'], ['RDS', 'aws:AmazonRDS'], ['EC2', 'aws:AmazonEC2'], ['S3', 'aws:AmazonSimpleStorageService'], ['Lambda', 'aws:AWSLambda'], ['SQS', 'aws:AmazonSimpleQueueService'], ['IAM', 'aws:AWSIdentityandAccessManagement'], ['Secrets Manager', 'aws:AWSSecretsManager'], ['CloudWatch Logs', 'aws:AmazonCloudWatch'], ['CloudWatch Metrics', 'aws:AmazonCloudWatch'], ['SageMaker', 'aws:AmazonSageMaker'], ['EKS', 'aws:AmazonElasticKubernetesService']]],
+    ['infrastructure', [['Kubernetes', 'kubernetes'], ['Helm', 'helm'], ['Docker', 'docker'], ['Terraform', 'terraform'], ['Istio', 'istio'], ['Argo', 'argo'], ['GitHub Actions', 'githubactions'], ['Jenkins', 'jenkins']]],
+    ['data', [['Databricks', 'databricks'], ['Delta tables', ''], ['Airflow', 'apacheairflow'], ['MLflow', 'mlflow'], ['pandas', 'pandas'], ['scikit-learn', 'scikitlearn'], ['Looker', 'looker']]],
+    ['operations', [['Grafana', 'grafana'], ['Prometheus', 'prometheus'], ['Kibana', 'kibana'], ['PagerDuty', 'pagerduty'], ['On-call', ''], ['Runbooks', '']]],
+    ['payments_and_fraud', [['Stripe', 'stripe'], ['Kount', ''], ['Arkose Labs', ''], ['dLocal', '']]]
+  ];
+  const sk = document.getElementById('skills');
+  const icoColor = getComputedStyle(document.documentElement).getPropertyValue('--color-graphite-ink').trim();
+  const initials = n => n.replace(/[^A-Za-z0-9+ ]/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  sk.innerHTML = '<div class="brace">{</div>' + SKILLS.map(([key, items], gi) => `
+    <div role="listitem">
+      <button class="kline" type="button" aria-expanded="false" aria-controls="sk-${gi}"><span class="k">"${key}"</span><span class="p">:</span><span class="sum">[${items.slice(0, 4).map(i => `"${i[0]}"`).join(', ')}${items.length > 4 ? ', …' : ''}]</span><span class="n">${items.length}</span></button>
+      <ul class="tiles" id="sk-${gi}" hidden>${items.map(([name, slug], i) => `<li class="tile" style="--i:${i}"><span class="ico">${slug ? `<img src="${slug.startsWith('aws:') ? `https://cdn.jsdelivr.net/npm/aws-icons@3/icons/architecture-service/${slug.slice(4)}.svg` : `https://cdn.simpleicons.org/${slug}/ffffff`}" alt="" loading="lazy" data-fallback="${initials(name)}"${slug.startsWith('aws:') ? ' class="aws"' : ''}>` : `<b>${initials(name)}</b>`}</span>${name}</li>`).join('')}</ul>
+    </div>`).join('') + '<div class="brace">}</div>';
+  sk.querySelectorAll('img[data-fallback]').forEach(img => img.addEventListener('error', () => { img.replaceWith(Object.assign(document.createElement('b'), { textContent: img.dataset.fallback })); }, { once: true }));
+  function toggleGroup(btn, open) {
+    const ul = document.getElementById(btn.getAttribute('aria-controls')), on = open ?? btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(on));
+    if (on) { ul.hidden = false; ul.classList.remove('open'); void ul.offsetWidth; ul.classList.add('open'); } else { ul.hidden = true; ul.classList.remove('open'); }
+  }
+  sk.addEventListener('click', e => { const b = e.target.closest('.kline'); if (b) toggleGroup(b); });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { const aws = [...sk.querySelectorAll('.kline')][2]; if (aws.getAttribute('aria-expanded') !== 'true') toggleGroup(aws, true); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(sk);
+  }
+
+  /* ---------- case studies ---------- */
+  function caseStudy(id, STEPS) {
+    const dlg = document.getElementById(id), K = k => dlg.querySelector(`[data-k="${k}"]`), pk = K('packet');
+    const dots = dlg.querySelector('.dots');
+    dots.innerHTML = STEPS.map((_, i) => `<button type="button" data-step="${i}" aria-label="Step ${i + 1}">${i + 1}</button>`).join('');
+    let at = 0, playing = false, tok = 0, fast = false;
+    const wait = ms => new Promise(r => setTimeout(r, still || fast ? 0 : ms));
+    const api = {
+      on: k => K(k).querySelector('.box').classList.add('on'),
+      show: k => K(k).classList.add('show'),
+      wait,
+      packet: cls => { pk.classList.toggle('b', cls === 'b'); },
+      check: async (k, cls, res) => { await wait(550); const g = K(k); g.classList.remove('ok', 'flag'); g.classList.add(cls); K(k + 'r').textContent = res; },
+      travel: (k, ms = 900) => {
+        const p = K(k), L = p.getTotalLength(), t = tok; p.classList.add('on');
+        if (still || fast) { const e = p.getPointAtLength(L); pk.setAttribute('cx', e.x); pk.setAttribute('cy', e.y); return Promise.resolve(); }
+        return new Promise(res => { const t0 = performance.now(); (function f(now) { if (t !== tok) return res(); const q = Math.min(1, (now - t0) / ms), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2, pt = p.getPointAtLength(L * e); pk.setAttribute('cx', pt.x); pk.setAttribute('cy', pt.y); q < 1 ? requestAnimationFrame(f) : res(); })(t0); });
+      },
+      reset: () => {
+        dlg.querySelectorAll('.on').forEach(x => x.classList.remove('on')); dlg.querySelectorAll('.show').forEach(x => x.classList.remove('show'));
+        ['c1', 'c2', 'c3'].forEach(c => { K(c).classList.remove('ok', 'flag'); K(c + 'r').textContent = 'waiting'; }); pk.classList.remove('b'); pk.setAttribute('cx', -20); pk.setAttribute('cy', -20);
+      }
+    };
+    const mark = () => { [...dots.children].forEach((d, k) => k === at ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current')); K('cap').innerHTML = `<b>${at + 1}.</b>${STEPS[at].cap}`; };
+    async function runFrom(i) {
+      const t = ++tok; at = i;
+      while (playing && t === tok) {
+        mark(); await STEPS[at].run(api); if (t !== tok) return;
+        await wait(700); if (t !== tok) return;
+        at = (at + 1) % STEPS.length; if (at === 0) { await wait(900); if (t !== tok) return; api.reset(); }
+      }
+    }
+    const stop = () => { playing = false; tok++; };
+    async function jump(n) {
+      stop(); api.reset();
+      const from = n >= 2 ? 2 : 0; fast = true; for (let k = from; k < n; k++) await STEPS[k].run(api); fast = false;
+      playing = true; K('play').textContent = 'Pause'; runFrom(n);
+    }
+    K('play').addEventListener('click', () => { if (playing) { stop(); K('play').textContent = 'Play'; } else { playing = true; K('play').textContent = 'Pause'; runFrom(at); } });
+    dots.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) jump(+b.dataset.step); });
+    dlg.querySelector('[data-close-case]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', stop);
+    return { open: () => { dlg.showModal(); api.reset(); playing = true; K('play').textContent = 'Pause'; runFrom(0); } };
+  }
+  const cases = {
+    share: caseStudy('case-share', [
+      { cap: 'The owner opens Max at home.', run: async a => { a.on('top'); await a.travel('w-top'); a.on('max'); await a.travel('w-gate'); a.on('gate'); await a.check('c1', 'ok', 'home, matches'); await a.check('c2', 'ok', 'known devices'); await a.check('c3', 'ok', 'within limit'); await a.travel('w-ok'); a.show('ok'); } },
+      { cap: 'The checks recognise the household and stay out of the way.', run: async a => { await a.wait(1600); } },
+      { cap: 'Someone in another city signs in with the same account.', run: async a => { a.reset(); a.on('bot'); a.packet('b'); await a.travel('w-bot'); a.on('max'); await a.travel('w-gate'); a.on('gate'); } },
+      { cap: 'The service checks location, devices and history, and which experiment the account is in.', run: async a => { await a.check('c1', 'flag', 'outside household'); await a.check('c2', 'flag', 'new device cluster'); await a.check('c3', 'flag', 'message B, limit 2'); } },
+      { cap: 'The borrower is asked to verify, or to join the plan as an extra member.', run: async a => { await a.travel('w-ask'); a.show('ask'); await a.travel('w-back'); a.show('tvmsg'); await a.wait(2200); } }
+    ]),
+    vpn: caseStudy('case-vpn', [
+      { cap: 'A viewer presses play on home Wi-Fi.', run: async a => { a.on('top'); await a.travel('w-top'); a.on('max'); await a.travel('w-gate'); a.on('gate'); await a.check('c1', 'ok', 'no rule matches'); await a.check('c2', 'ok', 'residential'); await a.check('c3', 'ok', 'IPv4 198.51.100.7'); await a.travel('w-ok'); a.show('ok'); } },
+      { cap: 'The answer comes back in milliseconds, and the show starts.', run: async a => { await a.wait(1600); } },
+      { cap: 'Another viewer connects through a VPN service.', run: async a => { a.reset(); a.on('bot'); a.packet('b'); await a.travel('w-bot'); a.on('max'); await a.travel('w-gate'); a.on('gate'); } },
+      { cap: 'The address is checked against the rules, known VPN ranges and hosting providers.', run: async a => { await a.check('c1', 'ok', 'no allow rule'); await a.check('c2', 'flag', 'known VPN range'); await a.check('c3', 'flag', 'block 203.0.113.0/24'); } },
+      { cap: 'Playback is blocked, with a clear message about turning the VPN off.', run: async a => { await a.travel('w-ask'); a.show('ask'); await a.travel('w-back'); a.show('tvmsg'); await a.wait(2200); } }
+    ])
+  };
+  document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('g[data-case]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); cases[b.dataset.case].open(); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-case]'); if (b && cases[b.dataset.case]) { e.preventDefault(); cases[b.dataset.case].open(); } });
+
   // Hero flow: customers stream into the trust and safety layer and leave watching, verifying or blocked.
   const svg = document.querySelector('.flow svg'), NS = 'http://www.w3.org/2000/svg';
   const dotsG = svg.querySelector('.dots'), tag = svg.querySelector('.tag'), tagText = tag.querySelector('text'), tagRect = tag.querySelector('rect');
@@ -471,7 +761,7 @@ footer a:hover { color: var(--color-accent); }
   const STORIES = [
     { pre: 'ip=203.0.113.24', row: 'vpn', why: 'VPN range', out: 'block' },
     { pre: 'tv, other home', row: 'share', why: 'outside household', out: 'verify' },
-    { pre: '5 cards, 2 min', row: 'fraud', why: 'velocity', out: 'block' },
+    { pre: '5 payment cards in 2 min', row: 'fraud', why: 'card testing', out: 'block' },
     { pre: 'tv, home network', row: 'share', why: 'household', out: 'allow' },
     { pre: 'scripted login', row: 'bot', why: 'bot detected', out: 'block' }
   ];
