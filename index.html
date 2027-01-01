@@ -246,6 +246,16 @@ dialog.case::backdrop { background: color-mix(in oklab, var(--color-ink) 55%, tr
 .graphite .s { color: var(--color-graphite-ink); }
 .graphite .p { color: var(--color-graphite-muted); }
 
+/* research */
+.paper { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-sm) var(--space-md); padding-block: var(--space-lg); border-block: var(--rule-hair) solid var(--color-rule-2); }
+.paper > * { grid-column: 2; }
+.paper h3 { grid-row: 1; }
+.paper .book { grid-area: 1 / 1; width: 28px; height: 28px; margin-top: 0.1em; color: var(--color-accent); }
+.paper a { text-decoration-color: var(--color-rule-2); }
+.paper a:hover { text-decoration-color: var(--color-accent); }
+.paper p { color: var(--color-ink-2); }
+.scholar { margin-top: var(--space-lg); }
+
 /* contact */
 .contact { margin-top: var(--section-gap-s); padding-block: var(--space-3xl); border-top: var(--rule-hair) solid var(--color-rule); }
 .contact h2 { grid-column: 1 / span 6; font-size: var(--text-section); line-height: 1.02; }
@@ -296,6 +306,7 @@ footer a:hover { color: var(--color-accent); }
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a class="key key--small" href="https://www.linkedin.com/in/rishabhagrawal95">LinkedIn</a></li>
     </ul>
   </nav>
@@ -461,8 +472,24 @@ footer a:hover { color: var(--color-accent); }
       </figure>
     </section>
 
+    <section class="section grid12 reveal" id="research" aria-labelledby="research-title">
+      <div class="head">
+        <h2 id="research-title">Research</h2>
+        <p>Published work on data clustering.</p>
+      </div>
+      <div class="body">
+        <article class="paper">
+          <svg class="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+          <h3><a href="https://doi.org/10.1002/9781119551621.ch6">Cluster Analysis of Health Care Data Using Hybrid Nature-Inspired Algorithms</a></h3>
+          <p>Ahmed P Kauser and Rishabh Agrawal</p>
+          <p>Book chapter in <cite>Recent Advances in Hybrid Metaheuristics for Data Clustering</cite>, pages 101 to 111. Wiley, 2020.</p>
+        </article>
+        <p class="scholar"><a class="key" href="https://scholar.google.com/citations?user=7FYdoO4AAAAJ&amp;hl=en">Google Scholar profile</a></p>
+      </div>
+    </section>
+
     <section class="contact grid12" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Hiring for backend, fraud prevention or payments?</h2>
+      <h2 id="contact-title">Hiring for backend, ML systems, fraud prevention or payments?</h2>
       <div class="body">
         <img class="portrait" src="photo.jpg" width="400" height="400" alt="Rishabh Agrawal" loading="lazy" decoding="async">
         <div class="mailrow">
